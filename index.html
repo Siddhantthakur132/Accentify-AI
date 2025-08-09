@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accentify AI - Pronunciation Coach</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Link to your external CSS file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="gradient-bg text-white min-h-screen flex items-center justify-center p-4">
+
+    <div class="w-full max-w-2xl mx-auto">
+        <header class="text-center mb-8">
+            <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-indigo-400">Accentify AI</h1>
+            <p class="text-lg text-gray-300 mt-2">Your Personal Pronunciation Coach</p>
+        </header>
+
+        <main class="card rounded-2xl p-6 md:p-8 shadow-2xl">
+            
+            <div id="word-selection-step">
+                <h2 class="text-xl font-semibold mb-4">Step 1: Choose a word to practice</h2>
+                
+                <form id="search-form" class="mb-6">
+                    <label for="search-input" class="block text-sm font-medium text-gray-300 mb-2">Or practice any word:</label>
+                    <div class="flex gap-2">
+                        <div class="relative flex-grow">
+                            <svg class="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M9 3.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM2 9a7 7 0 1112.452 4.391l3.328 3.329a.75.75 0 11-1.06 1.06l-3.329-3.328A7 7 0 012 9z" clip-rule="evenodd" /></svg>
+                            <input type="text" id="search-input" class="w-full bg-gray-900/50 border border-gray-600 rounded-lg pl-10 pr-4 py-2 text-white focus:ring-2 focus:ring-indigo-500 focus:outline-none" placeholder="e.g., 'schedule', 'world'...">
+                        </div>
+                        <button type="submit" class="btn btn-primary text-white font-bold py-2 px-4 rounded-lg flex-shrink-0">Practice</button>
+                    </div>
+                </form>
+
+                <div class="h-[1px] bg-gray-600 my-6"></div>
+
+                <div id="categorized-words">
+                     <h3 class="text-lg font-semibold text-gray-200 mb-3">Common Challenge Words:</h3>
+                </div>
+            </div>
+
+            <div id="practice-step" class="hidden mt-6">
+                <div class="flex justify-between items-center mb-6">
+                    <button id="back-btn" class="btn btn-secondary text-sm text-white font-bold py-2 px-4 rounded-lg flex items-center justify-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8z"/></svg>
+                        Back to Word List
+                    </button>
+                </div>
+                
+                <div class="bg-gray-900/50 rounded-lg p-6 text-center my-6">
+                    <p class="text-5xl font-bold tracking-wider" id="selected-word-display">WORD</p>
+                </div>
+                
+                <!-- Audio Controls -->
+                <div class="bg-gray-800/50 p-4 rounded-lg mb-6 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <label class="font-semibold text-gray-300">Accent:</label>
+                        <div class="flex items-center bg-gray-700 rounded-full p-1">
+                            <button id="accent-us-btn" data-accent="en-US" class="accent-btn active px-4 py-1 text-sm rounded-full">US</button>
+                            <button id="accent-uk-btn" data-accent="en-GB" class="accent-btn px-4 py-1 text-sm rounded-full">UK</button>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between">
+                         <label for="voice-select" class="font-semibold text-gray-300">Voice:</label>
+                         <select id="voice-select" class="w-1/2 bg-gray-700 border border-gray-600 rounded-md px-3 py-1.5 text-white focus:ring-2 focus:ring-indigo-500 focus:outline-none"></select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
+                    <button id="listen-btn" class="btn btn-secondary text-white font-bold py-3 px-4 rounded-lg flex items-center justify-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+                        Listen
+                    </button>
+                    <button id="record-btn" class="btn btn-primary text-white font-bold py-3 px-4 rounded-lg flex items-center justify-center gap-2">
+                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="22"></line></svg>
+                        Record
+                    </button>
+                </div>
+                 <div class="mt-4">
+                    <button id="show-details-btn" class="btn w-full bg-transparent border border-indigo-400 text-indigo-300 hover:bg-indigo-900/50 font-bold py-3 px-4 rounded-lg flex items-center justify-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                        Pronunciation Details
+                    </button>
+                </div>
+            </div>
+
+            <div id="feedback-area" class="hidden mt-6">
+                 <h2 class="text-xl font-semibold mb-4">Step 3: Your Result</h2>
+                 <div id="feedback-content" class="p-4 rounded-lg"></div>
+            </div>
+            
+            <div id="message-box" class="hidden text-center p-4 mt-6 rounded-lg bg-gray-800 text-gray-200"></div>
+        </main>
+
+        <footer class="text-center mt-8 text-gray-400 text-sm">
+            <p>&copy; 2025 Accentify AI. Built to help you speak with confidence.</p>
+        </footer>
+    </div>
+
+    <!-- Details Modal -->
+    <div id="details-modal" class="modal-overlay">
+        <div id="modal-content-area" class="modal-content"></div>
+    </div>
+
+    <!-- IMPORTANT: Link to your JS files -->
+    <!-- config.js must come BEFORE script.js -->
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
